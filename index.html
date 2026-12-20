@@ -121,6 +121,8 @@
   .xp .date{font-family:var(--mono);font-size:11.5px;color:var(--faint);letter-spacing:.03em;padding-top:4px}
   .xp h3{font-size:16.5px;font-weight:600}
   .xp h3 .co{color:var(--accent)}
+  .xplink{font-family:var(--mono);font-size:11px;font-weight:400;color:var(--faint);letter-spacing:.04em;margin-left:6px}
+  .xplink:hover{color:var(--accent)}
   .xp ul{list-style:none;padding:0;margin:10px 0 0}
   .xp li{position:relative;padding-left:18px;color:var(--muted);font-size:13.8px;margin:6px 0}
   .xp li::before{content:"—";position:absolute;left:0;color:var(--faint)}
@@ -135,9 +137,12 @@
   .prow:last-child{border-bottom:1px solid var(--line)}
   .prow:hover{padding-left:12px}
   .prow:hover h3{color:var(--accent)}
-  .prow h3{font-size:18px;font-weight:600;display:flex;align-items:center;gap:9px;transition:color .2s;letter-spacing:-.005em}
-  .prow h3 .ar{font-size:14px;opacity:0;transform:translate(-4px,4px);transition:.2s;color:var(--accent)}
-  .prow:hover h3 .ar{opacity:1;transform:none}
+  .prow h3{font-size:18px;font-weight:600;transition:color .2s;letter-spacing:-.005em}
+  .prow-links{display:flex;gap:18px;margin-top:4px}
+  .prow-links a{font-family:var(--mono);font-size:11.5px;letter-spacing:.05em;color:var(--muted);transition:.2s}
+  .prow-links a .ar{display:inline-block;transition:transform .2s}
+  .prow-links a:hover{color:var(--accent)}
+  .prow-links a:hover .ar{transform:translate(2px,-2px)}
   .prow p{color:var(--muted);font-size:14px;margin:8px 0 12px;max-width:520px}
   .prow .meta{text-align:right;font-family:var(--mono);font-size:11px;color:var(--faint);white-space:nowrap;padding-top:4px}
   .prow .meta .badge{color:var(--accent)}
@@ -280,7 +285,7 @@
       <div class="sec-label"><span class="num">03</span> Experience</div>
       <div class="xp">
         <div class="date">MAY 2026 —<br>PRESENT</div>
-        <div><h3>Founder · <span class="co">SeQr Labs</span></h3>
+        <div><h3>Founder · <span class="co">SeQr Labs</span> <a class="xplink" href="https://www.seqrlabs.com/" target="_blank" rel="noopener">seqrlabs.com ↗</a></h3>
           <ul>
             <li>Building ECDAT — an enterprise platform to discover, inventory and migrate toward post-quantum cryptography across infrastructure.</li>
             <li>Designed around a unified cryptographic asset graph (CBOM) for continuous quantum-readiness and compliance evidence.</li>
@@ -337,60 +342,69 @@
         <button class="filter" data-f="blockchain">Blockchain</button>
       </div>
       <div id="projlist">
-        <a class="prow" data-cat="ai" href="https://github.com/LochanPS/zahramun-memory-benchmark" target="_blank" rel="noopener">
-          <div><h3>Zahramun — Memory-Augmented RL <span class="ar">↗</span></h3>
+        <div class="prow" data-cat="ai">
+          <div><h3>Zahramun — Memory-Augmented RL</h3>
             <p>Gymnasium procedural roguelike with a five-layer "Memory Drought" mechanic and dual-resource survival. Benchmarked Random, PPO, DQN &amp; Recurrent PPO.</p>
-            <div class="stack"><span>Gymnasium</span><span>SB3</span><span>PyTorch</span></div></div>
+            <div class="stack"><span>Gymnasium</span><span>SB3</span><span>PyTorch</span></div>
+            <div class="prow-links"><a href="https://github.com/LochanPS/zahramun-memory-benchmark" target="_blank" rel="noopener">Code <span class="ar">↗</span></a></div></div>
           <div class="meta"><span class="badge">FLAGSHIP</span></div>
-        </a>
-        <a class="prow" data-cat="ai" href="https://github.com/LochanPS/AutoCDA" target="_blank" rel="noopener">
-          <div><h3>AutoCDA — NL to Verified Analog Design <span class="ar">↗</span></h3>
+        </div>
+        <div class="prow" data-cat="ai">
+          <div><h3>AutoCDA — NL to Verified Analog Design</h3>
             <p>MCP system turning natural-language circuit specs into analog designs, verified via an ngspice/WASM loop. 99.8% type accuracy over 525 requests; 100% convergence in 89 SPICE cases. 400+ npm downloads.</p>
-            <div class="stack"><span>TypeScript</span><span>MCP</span><span>ngspice</span><span>WASM</span></div></div>
+            <div class="stack"><span>TypeScript</span><span>MCP</span><span>ngspice</span><span>WASM</span></div>
+            <div class="prow-links"><a href="https://auto-cda-phi.vercel.app/" target="_blank" rel="noopener">Live demo <span class="ar">↗</span></a><a href="https://github.com/LochanPS/AutoCDA" target="_blank" rel="noopener">Code <span class="ar">↗</span></a></div></div>
           <div class="meta">MCP</div>
-        </a>
-        <a class="prow" data-cat="ai security" href="https://github.com/LochanPS" target="_blank" rel="noopener">
-          <div><h3>Borges Labs — Trust Infra for AI Agents <span class="ar">↗</span></h3>
+        </div>
+        <div class="prow" data-cat="ai security">
+          <div><h3>Borges Labs — Trust Infra for AI Agents</h3>
             <p>Deterministic authorization middleware between an AI agent and its payment provider — APPROVE / DENY / REVIEW with a signed, auditable explanation, never holding money. Go hot-path + TS control plane.</p>
-            <div class="stack"><span>Go</span><span>Next.js</span><span>OpenAPI</span><span>OTel</span></div></div>
+            <div class="stack"><span>Go</span><span>Next.js</span><span>OpenAPI</span><span>OTel</span></div>
+            <div class="prow-links"><a href="https://github.com/LochanPS/Borges-Labs" target="_blank" rel="noopener">Code <span class="ar">↗</span></a></div></div>
           <div class="meta">AGENTS</div>
-        </a>
-        <a class="prow" data-cat="quantum" href="https://github.com/LochanPS" target="_blank" rel="noopener">
-          <div><h3>Quantum Collective Lab Suite <span class="ar">↗</span></h3>
+        </div>
+        <div class="prow" data-cat="quantum">
+          <div><h3>Quantum Collective Lab Suite</h3>
             <p>Native Windows quantum lab (PySide6/Qt) built for engineering colleges — seven workbenches, 1,000+ tests, dual statevector + Clifford backends, optional IBM QPU runs, Ed25519-signed licensing on AWS.</p>
-            <div class="stack"><span>PySide6</span><span>FastAPI</span><span>AWS</span><span>Ed25519</span></div></div>
+            <div class="stack"><span>PySide6</span><span>FastAPI</span><span>AWS</span><span>Ed25519</span></div>
+            <div class="prow-links"><a href="https://github.com/LochanPS/QC-Lab-Suite" target="_blank" rel="noopener">Code <span class="ar">↗</span></a></div></div>
           <div class="meta"><span class="badge">PRODUCT</span></div>
-        </a>
-        <a class="prow" data-cat="quantum" href="https://github.com/LochanPS" target="_blank" rel="noopener">
-          <div><h3>qcsim · qviz · qnoise Toolkit <span class="ar">↗</span></h3>
+        </div>
+        <div class="prow" data-cat="quantum">
+          <div><h3>qcsim · qviz · qnoise Toolkit</h3>
             <p>Open-source quantum toolkit: statevector simulator, circuit/state visualizer and NISQ noise modeller. Full gate set, verified circuit library (Bell, GHZ, Grover, QFT), interactive TUI.</p>
-            <div class="stack"><span>Python</span><span>NumPy</span><span>pytest</span></div></div>
+            <div class="stack"><span>Python</span><span>NumPy</span><span>pytest</span></div>
+            <div class="prow-links"><a href="https://github.com/LochanPS/Quantum-Collective-Monthly-Projects" target="_blank" rel="noopener">Code <span class="ar">↗</span></a></div></div>
           <div class="meta">OSS</div>
-        </a>
-        <a class="prow" data-cat="quantum security" href="https://github.com/LochanPS/Quantum-QKD-Simulation" target="_blank" rel="noopener">
-          <div><h3>BB84 QKD Network Simulator <span class="ar">↗</span></h3>
+        </div>
+        <div class="prow" data-cat="quantum security">
+          <div><h3>BB84 QKD Network Simulator</h3>
             <p>Web-based BB84 protocol with five attack scenarios, multi-attacker analysis and real-time visualizations. Flask + Qiskit backend, React frontend, intercept-resend detection at an 11% QBER threshold.</p>
-            <div class="stack"><span>Qiskit</span><span>Flask</span><span>React</span></div></div>
+            <div class="stack"><span>Qiskit</span><span>Flask</span><span>React</span></div>
+            <div class="prow-links"><a href="https://github.com/LochanPS/Quantum-QKD-Simulation" target="_blank" rel="noopener">Code <span class="ar">↗</span></a></div></div>
           <div class="meta"><span class="badge">IISc × IBM</span></div>
-        </a>
-        <a class="prow" data-cat="blockchain" href="https://github.com/LochanPS/Subscrybe" target="_blank" rel="noopener">
-          <div><h3>Subscrybe — Cardano Subscriptions <span class="ar">↗</span></h3>
+        </div>
+        <div class="prow" data-cat="blockchain">
+          <div><h3>Subscrybe — Cardano Subscriptions</h3>
             <p>Privacy-first subscription platform on Cardano L1 with an integrated PSP (no custodial risk). Plutus smart contracts for the vault and automated routing; full merchant dashboard, no KYC.</p>
-            <div class="stack"><span>Next.js</span><span>Plutus</span><span>TypeScript</span></div></div>
+            <div class="stack"><span>Next.js</span><span>Plutus</span><span>TypeScript</span></div>
+            <div class="prow-links"><a href="https://github.com/LochanPS/Subscrybe" target="_blank" rel="noopener">Code <span class="ar">↗</span></a></div></div>
           <div class="meta"><span class="badge">FINALIST</span></div>
-        </a>
-        <a class="prow" data-cat="ai blockchain" href="https://github.com/LochanPS/Cross_Border_Pay_Agent" target="_blank" rel="noopener">
-          <div><h3>Cross-Border Pay Agent <span class="ar">↗</span></h3>
+        </div>
+        <div class="prow" data-cat="ai blockchain">
+          <div><h3>Cross-Border Pay Agent</h3>
             <p>An AI agent that reads a cross-border invoice, validates it, checks compliance and settles in USDC — autonomously, under 30 seconds, no human in the loop.</p>
-            <div class="stack"><span>LangGraph</span><span>USDC</span><span>Web3</span></div></div>
+            <div class="stack"><span>LangGraph</span><span>USDC</span><span>Web3</span></div>
+            <div class="prow-links"><a href="https://github.com/LochanPS/Cross_Border_Pay_Agent" target="_blank" rel="noopener">Code <span class="ar">↗</span></a></div></div>
           <div class="meta">AGENTS</div>
-        </a>
-        <a class="prow" data-cat="ai" href="https://github.com/LochanPS/ATD-Emotional-Companion" target="_blank" rel="noopener">
-          <div><h3>ATD — AI That Dreams <span class="ar">↗</span></h3>
+        </div>
+        <div class="prow" data-cat="ai">
+          <div><h3>ATD — AI That Dreams</h3>
             <p>An AI companion with a circadian rhythm — awake, drowsy, dreaming, waking — processing memories through sleep cycles. Real-time emotion detection across 7 states; 3D neural-net visualization.</p>
-            <div class="stack"><span>TypeScript</span><span>LangGraph</span><span>Three.js</span></div></div>
+            <div class="stack"><span>TypeScript</span><span>LangGraph</span><span>Three.js</span></div>
+            <div class="prow-links"><a href="https://github.com/LochanPS/ATD-Emotional-Companion" target="_blank" rel="noopener">Code <span class="ar">↗</span></a></div></div>
           <div class="meta">AI</div>
-        </a>
+        </div>
       </div>
     </section>
 
